@@ -1,6 +1,6 @@
 package edu.course.lab05;
 
-/** Ошибка одной записи файла: номер строки (с 1), поле и сообщение. */
+
 public final class ValidationError {
     private final int lineNumber;
     private final String field;
