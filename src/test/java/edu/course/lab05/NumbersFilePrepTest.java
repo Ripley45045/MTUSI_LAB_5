@@ -12,7 +12,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Подготовительная часть лабораторной работы 5: файл 10, bad, 20 во временном каталоге. */
+
 class NumbersFilePrepTest {
 
     @TempDir
