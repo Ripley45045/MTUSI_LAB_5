@@ -6,11 +6,7 @@ public enum TaskStatus {
     IN_PROGRESS,
     DONE;
 
-    /**
-     * Строгий разбор: имя должно совпасть с константой точно (регистр важен).
-     *
-     * @return статус или null, если такого нет
-     */
+
     public static TaskStatus fromText(String text) {
         for (TaskStatus status : values()) {
             if (status.name().equals(text)) {
