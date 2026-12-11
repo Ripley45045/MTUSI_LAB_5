@@ -8,18 +8,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Читает задачи из UTF-8 файла формата
- * {@code id;title;category;estimatedHours;status}.
- *
- * <ul>
- *   <li>ошибка источника (нет файла, нет доступа, битая кодировка, неверный заголовок)
- *       -> {@link DataLoadingException};</li>
- *   <li>ошибка одной записи -> {@link ValidationError} в результате, чтение продолжается.</li>
- * </ul>
- *
- * Класс ничего не печатает.
- */
+
 public class TaskFileLoader {
     static final String EXPECTED_HEADER = "id;title;category;estimatedHours;status";
     private static final int FIELD_COUNT = 5;
@@ -37,7 +26,7 @@ public class TaskFileLoader {
         for (int i = 1; i < lines.size(); i++) {
             String line = lines.get(i);
             if (line.isBlank()) {
-                continue; // пустые строки пропускаем, но нумерация остается честной
+                continue; 
             }
             parseRow(i + 1, line, tasks, errors);
         }
@@ -46,7 +35,7 @@ public class TaskFileLoader {
 
     private List<String> readLines(Path path) {
         try {
-            // кодировка указана явно; MalformedInputException (подкласс IOException) тоже ошибка источника
+           
             return Files.readAllLines(path, StandardCharsets.UTF_8);
         } catch (IOException | UncheckedIOException e) {
             throw new DataLoadingException("Cannot read " + path, e);
@@ -59,7 +48,7 @@ public class TaskFileLoader {
         }
         String header = lines.get(0);
         if (header.startsWith(BOM)) {
-            header = header.substring(1); // файл, сохраненный «UTF-8 с BOM»
+            header = header.substring(1);
         }
         if (!EXPECTED_HEADER.equals(header.trim())) {
             throw new DataLoadingException(
@@ -69,7 +58,7 @@ public class TaskFileLoader {
     }
 
     private void parseRow(int lineNumber, String line, List<ProjectTask> tasks, List<ValidationError> errors) {
-        // limit = -1: пустые поля в конце строки не отбрасываются
+        
         String[] parts = line.split(";", -1);
         if (parts.length != FIELD_COUNT) {
             errors.add(new ValidationError(lineNumber, "row",
