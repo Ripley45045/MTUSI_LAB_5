@@ -1,6 +1,6 @@
 package edu.course.lab05;
 
-/** Профильная модель lab05: задача, прочитанная из файла. Неизменяемая. */
+
 public final class ProjectTask {
     private final String id;
     private final String title;
